@@ -1,0 +1,8 @@
+# 忽略 backend 目录下的 data 文件夹及其所有内容
+backend/data/
+
+# 可选：如果你想同时忽略 data 文件夹下的特定类型文件（比如数据集文件），可以补充
+# backend/data/*.csv
+# backend/data/*.json
+# backend/data/*.txt
+# backend/data/*.zip
