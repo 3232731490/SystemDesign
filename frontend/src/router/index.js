@@ -43,6 +43,12 @@ const routes = [
     name: 'History',
     component: () => import('../views/HistoryView.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/ai',
+    name: 'AiAssistant',
+    component: () => import('../views/AiAssistantView.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 

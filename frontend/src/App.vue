@@ -6,6 +6,7 @@
         <div class="nav-links" v-if="isAuthenticated">
           <router-link to="/" class="nav-link">Detection</router-link>
           <router-link to="/history" class="nav-link">History</router-link>
+          <router-link to="/ai" class="nav-link">AI 助手</router-link>
           <router-link to="/profile" class="nav-link">Profile</router-link>
         </div>
         <div class="nav-actions" v-if="isAuthenticated">

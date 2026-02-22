@@ -11,4 +11,5 @@ import java.util.List;
 public interface DetectionTaskRepository extends JpaRepository<DetectionTask, Long> {
     List<DetectionTask> findByUserOrderByCreatedAtDesc(User user);
     List<DetectionTask> findAllByOrderByCreatedAtDesc();
+    List<DetectionTask> findByUserAndIdInOrderByCreatedAtDesc(User user, List<Long> ids);
 }

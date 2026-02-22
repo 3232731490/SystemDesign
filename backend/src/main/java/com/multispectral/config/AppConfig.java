@@ -10,7 +10,16 @@ public class AppConfig {
     private Inference inference = new Inference();
     private Storage storage = new Storage();
     private Security security = new Security();
-    
+    private DeepSeek deepSeek = new DeepSeek();
+
+    public DeepSeek getDeepSeek() {
+        return deepSeek;
+    }
+
+    public void setDeepSeek(DeepSeek deepSeek) {
+        this.deepSeek = deepSeek;
+    }
+
     public Inference getInference() {
         return inference;
     }
@@ -100,13 +109,52 @@ public class AppConfig {
     
     public static class Security {
         private int sessionTimeout = 3600;
-        
+
         public int getSessionTimeout() {
             return sessionTimeout;
         }
-        
+
         public void setSessionTimeout(int sessionTimeout) {
             this.sessionTimeout = sessionTimeout;
+        }
+    }
+
+    public static class DeepSeek {
+        private String apiKey = "";
+        private String apiUrl = "https://api.deepseek.com";
+        private String model = "deepseek-chat";
+        private int timeout = 60000;
+
+        public String getApiKey() {
+            return apiKey;
+        }
+
+        public void setApiKey(String apiKey) {
+            this.apiKey = apiKey;
+        }
+
+        public String getApiUrl() {
+            return apiUrl;
+        }
+
+        public void setApiUrl(String apiUrl) {
+            this.apiUrl = apiUrl;
+        }
+
+        public String getModel() {
+            return model;
+        }
+
+        public void setModel(String model) {
+            this.model = model;
+        }
+
+        public int getTimeout() {
+            return timeout;
+        }
+
+        public void setTimeout(int timeout) {
+            this.timeout = timeout;
         }
     }
 }

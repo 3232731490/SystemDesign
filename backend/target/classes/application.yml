@@ -50,6 +50,13 @@ app:
   security:
     session-timeout: 3600  # 1 hour in seconds
 
+  # DeepSeek AI (optional: leave api-key empty to disable AI assistant)
+  deepseek:
+    api-key: sk-7480a89164da43baa4a737c3da1c077a
+    api-url: https://api.deepseek.com
+    model: deepseek-chat
+    timeout: 60000
+
 # Server Configuration
 server:
   port: 8080

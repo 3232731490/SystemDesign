@@ -1,6 +1,25 @@
 <template>
   <div class="history-container">
     <h2>Detection History</h2>
+
+    <!-- 智能报告：有历史记录时显示 -->
+    <div v-if="!loading && history.length > 0" class="report-toolbar">
+      <button
+        type="button"
+        class="btn-report"
+        :disabled="reportLoading"
+        @click="generateReport"
+      >
+        {{ reportLoading ? '生成中...' : '生成智能报告' }}
+      </button>
+      <span v-if="reportError" class="report-error">{{ reportError }}</span>
+    </div>
+    <div v-if="reportContent" class="report-panel">
+      <h3>智能报告</h3>
+      <p class="report-hint">基于当前列表的检测记录，由 AI 分析各模型使用情况、检测效果与性能对比。</p>
+      <div class="report-content">{{ reportContent }}</div>
+      <button type="button" class="btn-close-report" @click="reportContent = ''">关闭报告</button>
+    </div>
     
     <div v-if="loading" class="loading">Loading history...</div>
     <div v-else-if="error" class="error-message">{{ error }}</div>
@@ -159,6 +178,9 @@ export default {
     const loading = ref(true)
     const error = ref('')
     const deleting = ref(null)
+    const reportLoading = ref(false)
+    const reportContent = ref('')
+    const reportError = ref('')
     
     const loadHistory = async () => {
       loading.value = true
@@ -189,6 +211,21 @@ export default {
       return `http://localhost:8080${url}`
     }
     
+    const generateReport = async () => {
+      reportError.value = ''
+      reportLoading.value = true
+      try {
+        const taskIds = history.value.map(h => h.taskId)
+        const res = await api.post('/ai/detection-report', { taskIds })
+        reportContent.value = res.data?.report ?? ''
+      } catch (err) {
+        const msg = err.response?.data || err.message || '生成失败'
+        reportError.value = typeof msg === 'string' ? msg : '请先配置 DeepSeek API Key 后使用智能报告'
+      } finally {
+        reportLoading.value = false
+      }
+    }
+
     const deleteTask = async (taskId) => {
       if (!confirm(`Are you sure you want to delete task #${taskId}?`)) {
         return
@@ -222,8 +259,12 @@ export default {
       loading,
       error,
       deleting,
+      reportLoading,
+      reportContent,
+      reportError,
       formatDate,
       getImageUrl,
+      generateReport,
       deleteTask
     }
   }
@@ -243,6 +284,87 @@ export default {
   text-align: center;
   font-size: 2rem;
   text-shadow: 0 0 10px rgba(0, 150, 255, 0.5);
+}
+
+.report-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-report {
+  padding: 0.5rem 1rem;
+  background: rgba(0, 150, 255, 0.25);
+  color: #60a5fa;
+  border: 1px solid rgba(0, 150, 255, 0.5);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.btn-report:hover:not(:disabled) {
+  background: rgba(0, 150, 255, 0.35);
+  border-color: rgba(0, 150, 255, 0.7);
+}
+
+.btn-report:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.report-error {
+  color: #f87171;
+  font-size: 0.9rem;
+}
+
+.report-panel {
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid rgba(0, 150, 255, 0.35);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.report-panel h3 {
+  color: #60a5fa;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.report-hint {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin: 0 0 1rem 0;
+}
+
+.report-content {
+  color: #d1d5db;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 1rem;
+  background: rgba(15, 20, 25, 0.6);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.btn-close-report {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: #9ca3af;
+  border: 1px solid rgba(75, 85, 99, 0.6);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.btn-close-report:hover {
+  color: #e5e7eb;
+  border-color: rgba(75, 85, 99, 0.8);
 }
 
 .loading, .empty-state {
